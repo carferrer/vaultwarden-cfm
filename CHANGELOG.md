@@ -1,3 +1,12 @@
+# Versión 2026.12.01 (2026-12-03)
+
+## What's Changed
+* ⬆️ Update Debian packages by @renovate[bot] in https://github.com/carferrer/vaultwarden-cfm/pull/42
+* ⬆️ Update Debian base to 9.6.0 and Nginx to deb13u12 by @renovate[bot] in https://github.com/carferrer/vaultwarden-cfm/pull/43
+
+
+**Full Changelog**: https://github.com/carferrer/vaultwarden-cfm/compare/2026.11.05...2026.12.01
+
 # Versión 2026.11.05 (2026-11-19)
 
 ## What's Changed
