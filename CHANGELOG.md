@@ -1,3 +1,18 @@
+# Versión 2026.12.20 (2026-12-20)
+
+## Novedades
+
+- [Vaultwarden 1.38.0](https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0) corrige dos problemas de seguridad relacionados con los cambios de rol en el panel de administración y la inscripción en la recuperación de cuentas. Incluye la bóveda web 2026.11.5, compatibilidad con el cifrado V2 y acceso con llaves de paso. [PR #46](https://github.com/carferrer/vaultwarden-cfm/pull/46)
+- Renovate reconoce las versiones de Vaultwarden, Home Assistant Builder y logrotate. Las pruebas de ambas arquitecturas incluyen una comprobación con Home Assistant Core 2026.12.3. [PR #45](https://github.com/carferrer/vaultwarden-cfm/pull/45)
+
+## Antes de actualizar
+
+- Guarda una copia de seguridad reciente. Las cuentas nuevas y las que usen cifrado V2 necesitan clientes Bitwarden 2026.10.1 o posteriores. Los clientes 2026.12.0 o posteriores requieren Vaultwarden 1.38.0.
+- En organizaciones, habilitar la política de restablecimiento de contraseñas requiere por defecto la política de organización única.
+- **ARM64 con páginas de memoria de 16 KiB**. Se ha notificado un [fallo de arranque](https://github.com/dani-garcia/vaultwarden/issues/8116) en estos sistemas. Revisa la incidencia antes de actualizar en ese entorno.
+
+[Comparar con la versión 2026.12.01](https://github.com/carferrer/vaultwarden-cfm/compare/2026.12.01...2026.12.20)
+
 # Versión 2026.12.01 (2026-12-03)
 
 ## What's Changed
