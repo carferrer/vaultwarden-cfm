@@ -96,3 +96,18 @@ self-signed test certificate. Supervisor form rendering/options persistence,
 real certificate validation, LAN/WAN/NAT/VPN routing, authenticated vault sync
 and a full Home Assistant restart remain manual checks. See the README for
 activation and recovery instructions.
+
+## Renovate and Home Assistant Core
+
+Run `node tests/renovate.cjs` from the repository root to check the Dockerfile
+and Builder version patterns, including the quoted APT wildcard. Debian ships
+different binary rebuild suffixes on amd64 and arm64. Renovate tracks the
+version before the star, while APT selects the matching build on each platform.
+
+On both architectures, CI also runs `bash tests/ha_core.sh` with `TEST_IMAGE`
+set to the locally built add-on and `HA_IMAGE` set to the official Core 2026.12
+image pinned in the workflow. A temporary Core instance uses `rest_command`
+to fetch the Vaultwarden configuration through Nginx (200) and check that
+the client outside the configured admin network receives 403 on `/admin`.
+The two containers share only an isolated loopback network. The test binds Core’s mDNS socket to loopback\nbecause there is no default multicast route. This tests the
+HTTP interface from Core. Supervisor installation and upgrades remain manual.
