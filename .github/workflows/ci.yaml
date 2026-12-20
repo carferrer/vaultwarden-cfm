@@ -10,6 +10,7 @@ on:
       - synchronize
     paths:
       - Dockerfile
+      - renovate.json
       - build.yaml
       - config.yaml
       - translations/**
@@ -34,6 +35,9 @@ jobs:
       matrix: ${{ steps.matrix.outputs.matrix }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Check Renovate dependency patterns
+        run: node tests/renovate.cjs
 
       - name: Get build matrix
         id: matrix
@@ -84,3 +88,10 @@ jobs:
             --sysctl net.ipv6.conf.lo.disable_ipv6=0 \
             --volume "${PWD}/tests:/tests:ro" \
             --entrypoint python3 "${TEST_IMAGE}" /tests/test_admin_access.py
+
+      - name: Test Vaultwarden from Home Assistant Core 2026.12
+        timeout-minutes: 10
+        env:
+          TEST_IMAGE: ${{ matrix.image }}:pr-${{ github.event.pull_request.number || github.run_number }}
+          HA_IMAGE: ghcr.io/home-assistant/home-assistant:2026.12.3@sha256:fa89e5dd48140095bf5294949a4c8fdf5fd1bcf25bd2ef5b94638a68a140bbae
+        run: bash tests/ha_core.sh
