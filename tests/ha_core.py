@@ -1,11 +1,14 @@
 """Exercise the disposable add-on from the official Home Assistant Core image."""
 
+import logging
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 
 class CoreSmokeTest(unittest.IsolatedAsyncioTestCase):
     async def test_vaultwarden_through_nginx(self):
+        from zeroconf import IPVersion
         from homeassistant import bootstrap, loader
         from homeassistant.const import __version__
         from homeassistant.core import HomeAssistant
@@ -19,6 +22,12 @@ class CoreSmokeTest(unittest.IsolatedAsyncioTestCase):
         hass.config.skip_pip = True
 
         # Docker shares only the isolated loopback network with the test add-on.
+        # Core's HTTP resolver initializes mDNS. There is no default multicast
+        # route with --network none, so bind the real Zeroconf socket to lo.
+        self.enterContext(patch(
+            "homeassistant.components.zeroconf._async_get_zc_args",
+            return_value={"interfaces": ["127.0.0.1"], "ip_version": IPVersion.V4Only},
+        ))
         commands = {
             "vault_config": {"url": "http://127.0.0.1:7277/api/config"},
             "vault_admin": {"url": "http://127.0.0.1:7277/admin"},
@@ -26,6 +35,7 @@ class CoreSmokeTest(unittest.IsolatedAsyncioTestCase):
         config = {"rest_command": commands}
         self.assertIsNotNone(await bootstrap.async_from_config_dict(config, hass))
         await hass.async_start()
+        self.assertIn("rest_command", hass.config.components)
 
         async def request(name):
             return await hass.services.async_call(
@@ -39,4 +49,5 @@ class CoreSmokeTest(unittest.IsolatedAsyncioTestCase):
 
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.WARNING)
     unittest.main(verbosity=2)

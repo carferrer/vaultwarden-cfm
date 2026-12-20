@@ -109,5 +109,5 @@ set to the locally built add-on and `HA_IMAGE` set to the official Core 2026.12
 image pinned in the workflow. A temporary Core instance uses `rest_command`
 to fetch the Vaultwarden configuration through Nginx (200) and check that
 the client outside the configured admin network receives 403 on `/admin`.
-The two containers share only an isolated loopback network. This tests the
+The two containers share only an isolated loopback network. The test binds Core’s mDNS socket to loopback\nbecause there is no default multicast route. This tests the
 HTTP interface from Core. Supervisor installation and upgrades remain manual.
